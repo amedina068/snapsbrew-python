@@ -3,8 +3,11 @@ name: PR title
 # The title of a pull request becomes a line of the release notes, so it must
 # follow Conventional Commits. This workflow reads the title only. It does not
 # check out or run the code of the pull request.
+# It uses `pull_request`, not `pull_request_target`: the job needs only a
+# read token. Since December 2026 each `pull_request_target` run of this
+# workflow ended in a startup failure, so the required check never ran.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:

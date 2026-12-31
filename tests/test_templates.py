@@ -14,6 +14,7 @@ from snapsbrew import (
     LEGACY_EDIT_REJECTED_FOR_V2,
     AsyncSnapsbrew,
     ConflictError,
+    EditorOperation,
     LayerDefinition,
     LayerGroup,
     NotFoundError,
@@ -224,18 +225,19 @@ def test_document_apply(client: Snapsbrew, api: respx.MockRouter) -> None:
     route = api.patch(f"/v1/templates/{TEMPLATE_ID}/document").respond(
         json={"document": DOCUMENT, "revision": 5}
     )
+    operations: list[EditorOperation] = [
+        {
+            "operation": "set_layer_property",
+            "layer_key": "headline",
+            "property": "fontWeight",
+            "value": 700,
+        },
+        {"operation": "set_layer_type", "layer_key": "logo", "type": "image"},
+    ]
     document = client.documents.apply(
         TEMPLATE_ID,
         revision=4,
-        operations=[
-            {
-                "operation": "set_layer_property",
-                "layer_key": "headline",
-                "property": "fontWeight",
-                "value": 700,
-            },
-            {"operation": "set_layer_type", "layer_key": "logo", "type": "image"},
-        ],
+        operations=operations,
     )
     assert sent_json(route)["operations"][1] == {
         "operation": "set_layer_type",
