@@ -52,7 +52,7 @@ from snapsbrew.models import (
     TemplateSize,
     TemplateSummary,
 )
-from snapsbrew.params import EditorOperation, LayerDefinition, LayerGroup
+from snapsbrew.params import LayerDefinition, LayerGroup
 from snapsbrew.variants import VariantLike, to_dicts
 
 __all__ = ["AsyncSnapsbrew", "Snapsbrew"]
@@ -64,7 +64,9 @@ BatchItemInput = Mapping[str, Any] | Sequence[VariantLike]
 # The typed shapes, or plain dicts, for example from a JSON file.
 Layers = Sequence[LayerDefinition | Mapping[str, Any]]
 Groups = Sequence[LayerGroup | Mapping[str, Any]]
-Operations = Sequence[EditorOperation | Mapping[str, Any]]
+# `EditorOperation` is a union of two TypedDicts. In a union with `Mapping`, mypy refuses a
+# literal list with both operations. `Mapping` alone accepts an `EditorOperation` too.
+Operations = Sequence[Mapping[str, Any]]
 
 MAX_BATCH_ITEMS = 100
 
