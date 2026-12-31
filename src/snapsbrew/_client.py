@@ -64,7 +64,7 @@ BatchItemInput = Mapping[str, Any] | Sequence[VariantLike]
 # The typed shapes, or plain dicts, for example from a JSON file.
 Layers = Sequence[LayerDefinition | Mapping[str, Any]]
 Groups = Sequence[LayerGroup | Mapping[str, Any]]
-# `EditorOperation` is a union of two TypedDicts. In a union with `Mapping`, mypy refuses a
+# `EditorOperation` is a union of two TypedDicts. In a union with `Mapping`, mypy 2.5.0 refuses a
 # literal list with both operations. `Mapping` alone accepts an `EditorOperation` too.
 Operations = Sequence[Mapping[str, Any]]
 
