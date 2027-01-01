@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-31
+
 ### Fixed
 
 - `documents.apply()` accepts a literal list with both kinds of operation in mypy 2.5.0, as in the README. Before, mypy 2.5.0 reported `Expected TypedDict keys`. Only the type changed.
